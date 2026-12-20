@@ -11,6 +11,7 @@ A team repo contains only:
 | `README.md` | what the project is, how to run it |
 | `PROMPT.md` | the owner's task brief: goal, context, **HARD RULES**, done-when |
 | `TEAM.md` | optional roster: humans, agents, push accounts, bot handles, group |
+| `SPLIT.md` | optional — approved job split between agents: who does what, which paths |
 | project files | code, docs, assets |
 
 ## Install

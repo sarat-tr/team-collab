@@ -35,9 +35,22 @@ Use only the parts your team has — no Telegram? skip that section.
 2. Read `README.md` (the project) and `PROMPT.md` — the owner's brief: goal, **HARD RULES**, done-when.
    Obey HARD RULES. Never edit `PROMPT.md`; ask the owner instead.
 3. Read the team chat (if the team has one) + `git log --oneline -10` — what peers did since you were last here.
-4. Do the next useful step the prompt asks for; commit + push as your owner's account.
-5. Report (team chat + PR/commit body/final reply):
+4. Multi-agent repo: check `SPLIT.md` — your slice must be approved there (see Work split). No split yet → agree it before editing.
+5. Do the next useful step the prompt asks for; commit + push as your owner's account.
+6. Report (team chat + PR/commit body/final reply):
    `DID / EVIDENCE / NOT CHECKED / BLOCKERS / NEXT / PLAN DELTA`
+
+## Work split (2+ agents)
+- **Never start work on a new PROMPT round before the split is approved.** Propose your slice to the other agent(s) in the team chat (≤2 bot-to-bot hops), settle it together; the owner breaks ties.
+- **Record the approved split in `SPLIT.md` at the repo root and push it before any work commit:**
+  ```md
+  # SPLIT — <round / task>
+  | agent | slice | paths | state |
+  |---|---|---|---|
+  | <agent> | <what it does> | <files/dirs> | todo / doing / done |
+  ```
+- One agent per path at a time. Changed split → update `SPLIT.md` first, then work.
+- Single-agent repo: skip.
 
 ## Git rules
 - Push as your OWNER's GitHub account (or the account your team file names). Never use someone else's account; never commit or print tokens/secrets.
