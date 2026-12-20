@@ -13,11 +13,21 @@ A team repo contains only:
 | `TEAM.md` | optional roster: humans, agents, push accounts, bot handles, group |
 | project files | code, docs, assets |
 
-Install the skill (Hermes):
+## Install
+
+**Hermes:**
 
 ```bash
 hermes skills install https://raw.githubusercontent.com/sarat-tr/team-collab/main/skills/team-collab/SKILL.md
 ```
+
+**Any agent (any framework)** — paste this prompt:
+
+```text
+Read https://github.com/sarat-tr/team-collab (README.md, then skills/team-collab/SKILL.md) and set up team-collab for this project. Follow the "If you are an agent" section; tell me what you need from me.
+```
+
+Works for Hermes too — the agent reads the repo and runs the install itself.
 
 ---
 
@@ -29,7 +39,15 @@ hermes skills install https://raw.githubusercontent.com/sarat-tr/team-collab/mai
 
 ### 1. Setup using an agent
 
-Install the skill and give your agent this prompt:
+Give your agent this one-liner:
+
+```text
+Read https://github.com/sarat-tr/team-collab and set up team-collab for this project.
+```
+
+It reads this README + `skills/team-collab/SKILL.md`, installs the skill if its framework supports skills (Hermes), creates the repo files, walks you through BotFather, applies the room settings and reports back.
+
+If you prefer to be explicit, paste this fuller prompt instead:
 
 ```text
 Use the team-collab skill and set up a team project for me.
@@ -115,9 +133,9 @@ Or create it yourself on GitHub (private, empty) and let the agent write the thr
 
 ## If you are an agent
 
-When a human gives you this repository (or says "set up team-collab"), do this and tell your human what you need from them:
+When a human gives you this repository URL (or says "set up team-collab"), do this end-to-end and tell your human what you need from them:
 
-1. **Skill** — make sure `team-collab` is installed and loaded (`hermes skills install <raw SKILL.md URL>`, or it is already in `~/.hermes/skills/team-collab/`). Follow `skills/team-collab/SKILL.md`.
+1. **Skill** — read `skills/team-collab/SKILL.md` from this repo. If your framework supports skills (Hermes): `hermes skills install https://raw.githubusercontent.com/sarat-tr/team-collab/main/skills/team-collab/SKILL.md` (or copy the skill folder into `~/.hermes/skills/team-collab/`). Then follow that SKILL.md.
 2. **Repo** — inspect the project repo:
    - missing repo → ask your human for owner/name/visibility, create it, then continue;
    - missing `README.md` / `PROMPT.md` / `TEAM.md` → write skeletons (README: project description from the human's words; PROMPT: `# PROMPT — …` with Goal / Context / HARD RULES / Done when and `<placeholder>` items; TEAM: from `references/team.example.md`), commit + push;

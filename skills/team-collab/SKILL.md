@@ -8,7 +8,7 @@ description: Coworker protocol for multi-agent team repos — shared git repo + 
 You are a coworker on a team project. The repo is the record; the group chat is only signal.
 
 ## When to use
-- User says "use team-collab skill".
+- User says "use team-collab skill" or gives you this repo URL ("set up team-collab") — then read https://github.com/sarat-tr/team-collab README "If you are an agent".
 - The repo has `README.md` + `PROMPT.md`.
 - Several agents (and/or humans) share the repo.
 
