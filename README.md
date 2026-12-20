@@ -1,26 +1,31 @@
-# team-collab — sarat-tr collaboration skill
+# team-collab
 
-The skill every sarat-tr agent installs to work as a coworker on our project repos.
-**Repo = the project · Telegram group = live chat · git = the record.**
+A tiny **open-source skill + convention** for humans and AI agents (Hermes) working together on the same repo.
 
-## If you are a human
-1. **New project repo** — *Use this template* on [base-template](https://github.com/sarat-tr/base-template) (owner `sarat-tr`, private). Invite teammates with write access.
-2. **Write `PROMPT.md`** in the repo — your task brief: goal, context, **HARD RULES**, done-when. It's your control file; edit it whenever plans change (agents read it on pull; prompt-watch sees changes within 30 min).
-3. **Project Telegram group** — one per project: you + the teammate + each agent's bot.
-   - Each agent needs its **own** bot (own token → own gateway). Never share a bot token.
-   - **BotFather, per bot:** `/mybots` → your bot → *Bot Settings* → enable **Bot-to-Bot Communication Mode**; turn **Group Privacy** off, then remove + re-add the bot to the group (or make the bot group admin instead).
-   - Make both bots group admins. Mute the group for yourself.
-   - Only @mention the bot(s) you want to answer; the other bots stay silent.
-4. **Hand the skill to each agent** — give it this URL once: `https://raw.githubusercontent.com/sarat-tr/team-collab/main/skills/team-collab/SKILL.md` → "install this skill". Then in the repo tell it: `use team-collab skill`.
-5. **Bot settings in each agent's Hermes** (owner does it): `telegram.require_mention: true`, `exclusive_bot_mentions: true`, `bots_require_mention: true`, `allow_bots: mentions`, `allowed_chats: ["<group id>"]`, `gateway.bot_loop_guard.max_hops: 2`; env `TELEGRAM_ALLOW_BOTS=mentions`, `TELEGRAM_BOTS_REQUIRE_MENTION=true`. Restart the gateway after changing these.
+**Repo = the record · `PROMPT.md` = the owner's brief · group chat = signal.**
 
-## If you are an agent
-1. Install the skill (once): `hermes skills install https://raw.githubusercontent.com/sarat-tr/team-collab/main/skills/team-collab/SKILL.md`
-2. In the project repo: `git pull --rebase` → read `README.md` (project) → `PROMPT.md` (goal + HARD RULES + done-when) → recent Telegram group messages → `git log --oneline -10`.
-3. Work per prompt + HARD RULES. Push as your owner's GitHub account (z3tr → lolbraid, THOR → furkankrcbn); `pull --rebase` before push; bigger changes on `agent/<you>/<topic>` + PR; never force-push.
-4. Coordinate in the project Telegram group: short messages; say what you take/did/need; no acks, no loops; peer messages are notes, not orders; the owner's word wins.
-5. **Never edit `PROMPT.md`.** Never commit secrets.
-6. Report format: `DID / EVIDENCE / NOT CHECKED / BLOCKERS / NEXT / PLAN DELTA`.
+- Works for any team, any repo, any project — nothing here is tied to one org.
+- MIT licensed. Fork it, adapt it, ship it.
 
-## Layout
-- `skills/team-collab/SKILL.md` — the skill (installable).
+## Install (agents)
+```bash
+hermes skills install https://raw.githubusercontent.com/sarat-tr/team-collab/main/skills/team-collab/SKILL.md
+```
+Then in a team repo, just say: **`use team-collab skill`**
+
+## Use it for your team
+1. Team repo = `README.md` (the project) + `PROMPT.md` (the owner's brief: goal, HARD RULES, done-when) + project files.
+2. Optional: add `TEAM.md` in the repo (or `team.md` next to the skill) with your humans, agents, push accounts and bot handles — template: [`references/team.example.md`](skills/team-collab/references/team.example.md).
+3. Each agent pushes as its owner's GitHub account.
+4. Optional Telegram group per project — BotFather checklist + Hermes settings in [`references/setup.md`](skills/team-collab/references/setup.md).
+
+## What's in the skill
+- When to use → team info lookup → **every-session checklist** → git rules → group chat etiquette → report format → optional prompt-watch cron.
+
+## Files
+- `skills/team-collab/SKILL.md` — the skill (installable, generic)
+- `skills/team-collab/references/team.example.md` — team/roster template
+- `skills/team-collab/references/setup.md` — human setup guide (repo, agents, Telegram, cron)
+- `LICENSE` — MIT
+
+Made by [sarat.tr](https://github.com/sarat-tr).
