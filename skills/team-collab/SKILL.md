@@ -71,4 +71,4 @@ End every report (group message, PR body, final reply) with:
 ## Setup (humans)
 - Install: `hermes skills install <SKILL.md raw URL>` (or clone the repo → copy `skills/team-collab/` into `~/.hermes/skills/`).
 - Repo = `README.md` + `PROMPT.md` + project files (+ optional `TEAM.md`).
-- More: `references/setup.md`.
+- Full setup (human + agent): `README.md` in the skill repo.
